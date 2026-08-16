@@ -1,0 +1,46 @@
+# ================================================================
+# 中医养生智能助手 - 配置模板示例
+# 复制本文件为 .streamlit/config.toml 后按实际情况修改
+# 说明：本项目全局可调参数写在 config.py 中，本 TOML 仅定义 Streamlit 服务器参数
+# ================================================================
+
+[server]
+# 是否无头启动（cmd 下部署设为 true，本地开发可 false）
+headless = false
+# 前端监听端口
+port = 8501
+# 绑定地址，本机 127.0.0.1 / 服务器 0.0.0.0
+address = "127.0.0.1"
+# 文件保存自动重跑
+runOnSave = true
+# 上传大小上限 MB（上传中医 PDF/扫描件时按需调大）
+maxUploadSize = 200
+
+[browser]
+# 关闭 Streamlit 遥测收集
+gatherUsageStats = false
+# 默认打开地址（可不填）
+# serverAddress = "127.0.0.1"
+# serverPort = 8501
+
+[theme]
+# Streamlit 主题（主界面风格另有 CSS 国风注入，此处仅兜底）
+base = "light"
+primaryColor = "#6b7f99"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5efe6"
+textColor = "#000000"
+font = "sans serif"
+
+# ================================================================
+# 大模型 API 密钥说明（本文件不存放真实密钥）
+# 真实密钥使用流程：
+#   1. 在项目根目录新建 .env 明文写入 3 组：
+#        DASHSCOPE_API_KEY=sk-xxxx
+#        JINA_API_KEY=jina_xxxx
+#        MINERU_API_KEY=sk-xxxx
+#   2. 运行：python src/encrypt_keys.py
+#      生成：.secure_env（AES 加密后的密钥仓）
+#            secret.key（Fernet 主密钥，不可丢失、不可上传 Git）
+#   3. 删除 .env，后续启动由 init_secrets() 注入到 os.environ
+# ================================================================

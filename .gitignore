@@ -1,0 +1,109 @@
+# ================================================================
+# 中医养生智能助手 - .gitignore
+# 屏蔽范围：缓存编译产物、向量库大文件、敏感密钥、打包产物、运行日志、数据库
+# ================================================================
+
+# -------- Python 编译缓存 --------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# -------- 本地依赖包（pip install --target=_pkgs 产物）--------
+_pkgs/
+
+# -------- 密钥敏感文件（高危，绝对禁止提交）--------
+secret.key
+.secure_env
+*.key
+*.secure_env
+
+# -------- Streamlit 本地私密配置（config.example.toml 作为模板开源，实际 config.toml 屏蔽）--------
+.streamlit/secrets.toml
+.streamlit/config.toml
+
+# -------- 向量库大文件（FAISS 索引 + BM25 chunks/source）--------
+faiss_store/
+vector_backup/
+*.faiss
+*.pkl
+
+# -------- 数据库目录 + 数据库文件（含根目录散落的 auth.db / feedback.db）--------
+db/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+# 反馈数据库冗余副本（带空格的文件名）
+*feedback*copy*.db
+src/*feedback*.db
+src/*auth*.db
+# 根目录散落的 db 文件（必须屏蔽，不要上传真实对话/反馈数据）
+/auth.db
+/feedback.db
+
+# -------- 日志目录 --------
+logs/
+run_logs/
+src/run_logs/
+*.log
+*.log.*
+
+# -------- PyInstaller 打包产物 --------
+build/
+dist/
+*.spec        # 默认屏蔽所有 .spec（PyInstaller 自动生成的打包中间文件）
+!tcm.spec      # 但保留项目的 tcm.spec（开源打包配置模板）
+*.exe
+*.pkg
+*.toc
+*.pyz
+base_library.zip
+
+# -------- exe 运行时 stdout/stderr 捕获 --------
+exe_stdout.txt
+exe_stderr.txt
+
+# -------- 临时/测试脚本（含下划线前缀的调试脚本，不随开源仓库上传）--------
+_diag.bat
+_run_test.bat
+_selftest_all.py
+_test_bat.bat
+_test_bat2.bat
+_test_start.bat
+_test_*.py
+_run_*.py
+_diag_*.py
+# 临时PDF清洗脚本，属于一次性调试工具
+clean_simple.py
+*.tmp
+*.temp
+
+# -------- IDE/编辑器 --------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# -------- 操作系统 --------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# -------- 临时分割 PDF / 运行时缓存 --------
+data/tmp/
+# processed 是PDF清洗后+低分纠正运行时目录，不要上传；data/raw 会开源
+data/processed/
+cache/
+
+# -------- file_tracker 运行时状态文件 --------
+src/file_tracker.json
+# 注：faiss_store/ 目录已整体屏蔽，chunks_data.json / source_data.json 无需单独写
+
+# -------- token 相关 JSON 运行时记录 --------
+token_record.json
+run_logs/token_record.json
+call_record.json
